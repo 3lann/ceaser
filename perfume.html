@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mansion World Heart — The Fragrance Destination</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- CAESAR GLOBAL STYLES -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- ORIGINAL PERFUME STYLES -->
+    <style>
+        body{background-color:#0b0804;}
+
+        :root{
+          --gold:#c9a452;
+          --gold-l:#e8c97e;
+          --gold-d:#7a5e28;
+          --dark:rgba(19, 13, 5, 0.70);
+          --dark2:rgba(28, 21, 9, 0.70);
+          --dark3:rgba(36, 25, 12, 0.75);
+          --card:rgba(15,10,3,0.85);
+          --text:#f0ead6;
+          --muted:#b5a07c;
+        }
+
+        /* Override global body to match original perfume design */
+        html { scroll-behavior: smooth; }
+        body.perfume-body {
+          background-color:var(--dark);
+          color:var(--text);
+          font-family:'Cormorant Garamond','Georgia',serif;
+          line-height:1.9;
+          font-size:18px;
+        }
+
+        /* Hide the original nav, we will use the Caesar Global Nav */
+        .original-nav { display: none !important; }
+
+        /* Caesar Nav Adjustments for Perfume Page */
+        .main-nav { background:rgba(10,7,2,0.93) !important; backdrop-filter:blur(14px) !important; z-index: 9999; }
+
+        /* ── SECTIONS ────────────────────────── */
+        .perfume-sec, .perfume-section {
+          background-color:var(--dark);
+          padding:100px 6% 80px;
+          position:relative;
+        }
+        .perfume-sec.alt, .perfume-section.alt {background-color:var(--dark2)}
+        .inner {max-width:1180px; margin:0 auto; width:100%}
+        .band {padding-top:0; padding-bottom:0}
+
+        /* ── TYPOGRAPHY ──────────────────────── */
+        .tag{
+          color:var(--gold);font-size:.72rem;letter-spacing:.32em;
+          text-transform:uppercase;margin-bottom:.5rem;display:block;
+        }
+        h1.hero-t{
+          font-size:clamp(4.2rem,10vw,7.5rem);font-weight:700;
+          color:#fff;line-height:1.1;margin-bottom:1.2rem;
+          font-style:italic;
+        }
+        .perfume-sec h2, #hero-perfume h2 {font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:700;color:#fff;margin-bottom:1.3rem;line-height:1.3; font-family:'Cormorant Garamond',serif;}
+        .perfume-sec h3 {font-size:1.6rem;color:var(--gold-l);font-weight:600;margin-bottom:.7rem; font-family:'Cormorant Garamond',serif;}
+        .perfume-sec p {color:var(--text);margin-bottom:.9rem;font-size:1.06rem; font-family:'Cormorant Garamond',serif;}
+        .perfume-sec strong {color:var(--gold-l)}
+        .perfume-sec em {color:var(--gold);font-style:normal}
+
+        .gl{width:70px;height:2px;background:var(--gold);margin:1rem 0}
+        .gl.c{margin:1rem auto}
+        .gl.wide{width:140px}
+
+        /* ── HERO ────────────────────────────── */
+        #hero-perfume {
+          min-height:100vh;display:flex;align-items:center;justify-content:center;
+          text-align:center;padding-top:58px;
+          background-color:var(--dark);
+          background-image:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(100,60,5,0.35) 0%, transparent 70%);
+        }
+        .hero-inner{max-width:820px;margin:0 auto;width:100%}
+        .hero-sub{color:var(--gold);font-size:.85rem;letter-spacing:.38em;text-transform:uppercase;margin-bottom:1.4rem}
+        .hero-desc{font-size:1.18rem;color:var(--muted);max-width:580px;margin:0 auto 2rem;font-style:italic}
+        .hero-divider-perfume {
+          width:120px;height:1px;
+          background:linear-gradient(90deg,transparent,var(--gold),transparent);
+          margin:0 auto 1.8rem;
+        }
+        .hero-img{
+          margin-top:3rem;
+          border-radius:12px;overflow:hidden;
+          border:1px solid rgba(201,164,82,.2);
+          box-shadow:0 20px 60px rgba(0,0,0,.6);
+          max-width:700px;
+          height:480px;
+          margin-left:auto;margin-right:auto;
+        }
+        .hero-img img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%}
+        .scroll-hint{
+          position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+          color:var(--muted);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+          display:flex;flex-direction:column;align-items:center;gap:.5rem;
+          animation:bob 2.2s ease-in-out infinite;
+        }
+        .arr{width:16px;height:16px;border-right:1.5px solid var(--gold-d);border-bottom:1.5px solid var(--gold-d);transform:rotate(45deg)}
+        @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+        /* ── TWO-COL ─────────────────────────── */
+        .two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+        @media(max-width:768px){.two{grid-template-columns:1fr;gap:2rem}}
+
+        /* ── CARDS ───────────────────────────── */
+        .perfume-sec .card{
+          background:var(--card);
+          border:1px solid rgba(201,164,82,0.14);
+          border-radius:6px;padding:2rem;
+          transition:border-color .3s,transform .3s;
+        }
+        .perfume-sec .card:hover{border-color:rgba(201,164,82,.35);transform:translateY(-3px)}
+        .perfume-sec .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;margin-top:2rem}
+
+        /* ── VIDEO CARDS ────────────────────────── */
+        .video-card{overflow:hidden;cursor:pointer;transition:transform .3s}
+        .video-card:hover{transform:translateY(-4px)}
+        .video-link{display:block}
+        .video-thumbnail{position:relative;border-radius:6px;overflow:hidden;border:1px solid rgba(201,164,82,.12);aspect-ratio:16/9;background:var(--card)}
+        .video-thumbnail img{width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:transform .5s,filter .3s}
+        .video-card:hover .video-thumbnail img{transform:scale(1.05);filter:brightness(.9)}
+        .video-card:hover .video-thumbnail{border-color:rgba(201,164,82,.35)}
+        .play-button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:36px;opacity:.85;transition:all .3s;z-index:2}
+        .play-button svg{width:100%;height:100%}
+        .video-card:hover .play-button{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+
+        /* ── PILLARS ─────────────────────────── */
+        .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2.5rem}
+        .pillar{background:var(--card);padding:2.5rem 1.8rem;text-align:center;border:1px solid rgba(201,164,82,.1)}
+        .p-icon{font-size:2.2rem;display:block;margin-bottom:.9rem}
+        .p-title{font-size:1.2rem;color:var(--gold-l);font-weight:700;margin-bottom:.8rem;letter-spacing:.04em}
+        @media(max-width:768px){.pillars{grid-template-columns:1fr}}
+
+        /* ── LIST ────────────────────────────── */
+        .alist{list-style:none;margin-top:1.5rem}
+        .alist li{padding:.75rem 0;border-bottom:1px solid rgba(201,164,82,.08);display:flex;align-items:center;gap:.8rem;font-size:1.05rem}
+        .alist li::before{content:'→';color:var(--gold);flex-shrink:0}
+
+        /* ── SCENT GRID ──────────────────────── */
+        .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,164,82,.08);margin-top:2rem}
+        .sitem{background:var(--dark3);padding:1.7rem}
+        .sname{font-size:1.1rem;color:var(--gold-l);font-weight:700;margin-bottom:.4rem;letter-spacing:.06em}
+        @media(max-width:600px){.sgrid{grid-template-columns:1fr}}
+
+        /* ── PERFUME SECTIONS ────────────────── */
+        .p-num{display:inline-block;border:1px solid var(--gold-d);color:var(--muted);font-size:.72rem;letter-spacing:.22em;padding:.28rem .75rem;border-radius:3px;margin-bottom:.9rem;text-transform:uppercase}
+        .p-name{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;color:#fff;margin-bottom:.3rem;font-style:italic; font-family:'Cormorant Garamond',serif;}
+        .p-sub{font-size:.85rem;color:var(--muted);letter-spacing:.18em;margin-bottom:.8rem;text-transform:uppercase}
+        .p-quote{border-left:3px solid var(--gold);padding-left:1.1rem;color:var(--gold-l);font-style:italic;font-size:1.05rem;margin:1.4rem 0}
+        .p-icon-box{
+          background:var(--card);border:1px solid rgba(201,164,82,.1);
+          border-radius:6px;overflow:hidden;
+          position:relative;
+          aspect-ratio:1/1;
+          width:100%;
+        }
+        .p-icon-box img{
+          width:100%;height:100%;
+          position:absolute;inset:0;
+          object-fit:contain;
+          object-position:center;
+        }
+        
+        .p-code{
+          position:absolute;bottom:0;right:0;left:0;
+          background:linear-gradient(transparent,rgba(0,0,0,.72));
+          padding:2rem 1rem .8rem;
+          text-align:center;
+          color:var(--muted);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+          z-index:1;
+        }
+
+        /* ── IMAGE FRAME ─────────────────────── */
+        .img-frame{
+          border-radius:8px;overflow:hidden;
+          border:1px solid rgba(201,164,82,.18);
+          box-shadow:0 12px 40px rgba(0,0,0,.5);
+          height:480px;
+        }
+        .img-frame img{width:100%;height:100%;display:block;object-fit:contain;object-position:center}
+
+        /* ── JOURNEY ─────────────────────────── */
+        .journey-perfume{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2.5rem}
+        .jstep{background:var(--card);padding:2.3rem 1.8rem;text-align:center;border:1px solid rgba(201,164,82,.1)}
+        .ji{font-size:2rem;display:block;margin-bottom:1rem}
+        .journey-visual{
+          margin-bottom:2.5rem;
+          border-radius:10px;overflow:hidden;
+          border:1px solid rgba(201,164,82,.18);
+          box-shadow:0 12px 40px rgba(0,0,0,.5);
+          max-height:420px;
+        }
+        .journey-visual img{width:100%;display:block;object-fit:cover;max-height:420px}
+        @media(max-width:768px){.journey-perfume{grid-template-columns:1fr}}
+
+        /* ── COMP GRID ───────────────────────── */
+        .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2rem}
+        .ccard{background:var(--card);border:1px solid rgba(201,164,82,.12);border-radius:5px;padding:1.7rem}
+        .ccard h3{color:#fff;font-size:1.05rem}
+        @media(max-width:768px){.cgrid{grid-template-columns:1fr}}
+
+        /* ── EDITIONS ────────────────────────── */
+        .egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.3rem;margin-top:2rem}
+        .ecard{background:linear-gradient(135deg,var(--dark3),rgba(201,164,82,.04));border:1px solid rgba(201,164,82,.18);border-radius:5px;overflow:hidden}
+        .ecard-img{height:240px;overflow:hidden}
+        .ecard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+        .ecard:hover .ecard-img img{transform:scale(1.04)}
+        .ecard-body{padding:1.6rem}
+
+        /* ── DIST ────────────────────────────── */
+        .dlist{list-style:none;margin-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+        .dlist li{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:1rem}
+        .dlist li::before{content:'→';color:var(--gold)}
+        @media(max-width:600px){.dlist{grid-template-columns:1fr}}
+
+        /* ── BADGE ───────────────────────────── */
+        .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,164,82,.08);border:1px solid rgba(201,164,82,.2);color:var(--gold);padding:.35rem .85rem;border-radius:3px;font-size:.78rem;margin-bottom:.8rem;letter-spacing:.1em}
+
+        /* ── QUOTE BOX ───────────────────────── */
+        .qbox{background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:6px;padding:2.8rem;text-align:center}
+        .qbig{font-size:1.18rem;color:var(--gold-l);font-style:italic;line-height:2}
+
+        /* ── CLOSING ─────────────────────────── */
+        #closing-perfume{
+          text-align:center;min-height:90vh;display:flex;align-items:center;justify-content:center;
+          background-color:var(--dark);
+          background-image:radial-gradient(ellipse 80% 50% at 50% 60%,rgba(80,45,0,.35) 0%,transparent 70%);
+        }
+        .ct{font-size:clamp(2.6rem,6vw,5rem);font-weight:700;color:#fff;margin-bottom:1.2rem;font-style:italic}
+        .cq{font-size:1.2rem;color:var(--gold);font-style:italic;margin-bottom:2rem}
+        .cbadge{display:inline-block;border:1px solid var(--gold-d);color:var(--muted);padding:.55rem 2rem;border-radius:3px;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+        .closing-img{
+          margin:2.5rem auto;
+          max-width:820px;
+          height:440px;
+          border-radius:10px;overflow:hidden;
+          border:1px solid rgba(201,164,82,.2);
+          box-shadow:0 20px 60px rgba(0,0,0,.7);
+        }
+        .closing-img img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 40%}
+
+        /* ── REFS ────────────────────────────── */
+        #refs{background-color:var(--dark2);padding:80px 6% 60px}
+        .rg{margin-bottom:3rem}
+        .rg h3{color:var(--gold);font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid rgba(201,164,82,.18);padding-bottom:.7rem;margin-bottom:1.4rem}
+        .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem}
+        .vitem{background:var(--dark3);border:1px solid rgba(201,164,82,.1);border-radius:7px;overflow:hidden}
+        .vthumb{position:relative;padding-bottom:56.25%;background:#000;cursor:pointer}
+        .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.38);transition:background .2s}
+        .vplay:hover{background:rgba(0,0,0,.18)}
+        .vplay svg{width:58px;height:58px;fill:rgba(255,255,255,.92);filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+        .vthumb iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+        .vlabel{padding:.7rem 1rem;font-size:.78rem;color:var(--muted);direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.06em}
+
+        .foot{text-align:center;padding:1.5rem 0;border-top:1px solid rgba(201,164,82,.08);color:var(--muted);font-size:.8rem;letter-spacing:.12em}
+        
+        .main-footer {
+          background-color: var(--dark);
+          text-align: center;
+          padding: 3rem 0;
+          border-top: 1px solid rgba(201,164,82,.1);
+          color: var(--muted);
+          position: relative;
+          z-index: 10;
+        }
+
+        .footer-brand {
+          font-family: 'Cinzel', serif;
+          font-size: 1.5rem;
+          color: var(--gold);
+          letter-spacing: 0.15em;
+          margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline, .footer-location {
+          font-size: 0.9rem;
+          letter-spacing: 0.05em;
+          margin-bottom: 0.2rem;
+        }
+    </style>
+</head>
+<body class="arch perfume-body">
+
+    <!-- ══════════════ SVG DEFS (Logo) ══════════════ -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <symbol id="logo" viewBox="0 0 90 115">
+          <path fill="none" stroke="#c9a452" stroke-width="1" stroke-opacity=".35"
+            d="M45,4 C62,4 84,26 84,57 C84,88 62,111 45,111 C28,111 6,88 6,57 C6,26 28,4 45,4Z"/>
+          <path fill="none" stroke="#c9a452" stroke-width="2.2" stroke-opacity=".92"
+            d="M45,70 C25,58 15,47 15,35 C15,24 23,17 33,17 C39,17 43,21 45,26 C47,21 51,17 57,17 C67,17 75,24 75,35 C75,47 65,58 45,70Z"/>
+          <path fill="none" stroke="#c9a452" stroke-width="2.2" stroke-opacity=".92"
+            d="M45,44 C25,56 15,67 15,79 C15,90 23,97 33,97 C39,97 43,93 45,88 C47,93 51,97 57,97 C67,97 75,90 75,79 C75,67 65,56 45,44Z"/>
+          <path fill="#c9a452" fill-opacity=".75" d="M45,4 L49,14 L45,21 L41,14Z"/>
+          <path fill="#c9a452" fill-opacity=".75" d="M45,111 L49,101 L45,94 L41,101Z"/>
+          <circle cx="45" cy="57" r="3" fill="#c9a452" fill-opacity=".5"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Project Switcher Navigation (Caesar Global Nav) -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand" style="font-family: 'Cinzel', serif;">MANSION WORLD HEART</a>
+            <div class="nav-links" style="font-family: 'Cinzel', serif;">
+                <a href="index.html">Caesar</a>
+                <a href="lounge.html">Lounge</a>
+                <a href="dates.html">Boutique</a>
+                <a href="perfume.html" class="active">Perfume</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav" id="mobileNav" style="font-family: 'Cinzel', serif;">
+        <a href="index.html">Caesar</a>
+        <a href="lounge.html">Lounge</a>
+        <a href="dates.html">Boutique</a>
+        <a href="perfume.html" class="active">Perfume</a>
+    </div>
+
+    <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg" style="background-image: url('images/hero-perfume.webp')"></div>
+        <div class="hero-content reveal">
+            <div class="deco-diamond"></div>
+            <h1 class="hero-title" style="font-family: 'Cinzel', serif; text-align: center; width: 100%;">MANSION<br>WORLD HEART</h1>
+            <div class="hero-divider">
+                <span class="divider-line"></span>
+                <span class="divider-diamond">◆</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="hero-subtitle">The Fragrance Destination &bull; Mesopotamian Heritage &bull; Luxury Perfumery</p>
+            <p class="hero-location">Heart of the World Hotel — Baghdad</p>
+            <div class="deco-diamond"></div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════ INTRO ══════════════════════════════ -->
+    <section id="intro" class="perfume-sec alt band">
+      <div class="inner">
+        <div class="two">
+          <div>
+            <span class="tag">Introduction</span>
+            <h2>Beyond the Ordinary</h2>
+            <div class="gl"></div>
+            <p>Mansion World Heart is not a conventional fragrance brand. It is a <strong>luxury sensory destination</strong> designed to transform scent from a commercial product into a profound cultural experience.</p>
+            <p>Within the World Heart Hotel, fragrance becomes an inseparable part of every guest's journey — weaving itself into memory and place, long after departure.</p>
+            <div class="qbox" style="margin-top:2rem">
+              <p class="qbig">"Where fragrance is not a product, but an identity"</p>
+            </div>
+          </div>
+          <div class="img-frame">
+            <img loading="lazy" src="dar-images/hf_20260315_165256_a932d5e8-95d5-46ae-ac2d-9a46b9999f6e.webp" alt="Mansion World Heart Fragrances">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ VISION ══════════════════════════════ -->
+    <section id="vision" class="perfume-sec band">
+      <div class="inner">
+        <div class="two">
+          <div class="img-frame">
+            <img loading="lazy" src="dar-images/hf_20260315_174255_25f91cfd-3f75-4d0e-a2d8-0ecfa1efa216.webp" alt="Fragrances on Ancient Ground">
+          </div>
+          <div>
+            <span class="tag">Executive Vision</span>
+            <h2>The Middle East's First True Fragrance Destination</h2>
+            <div class="gl"></div>
+            <p>Mansion World Heart holds a unique and bold vision: to establish <strong>the Middle East's first true fragrance destination</strong>.</p>
+            <p>The brand engineers a complete sensory world where fragrance is inseparable from luxury hospitality and cultural identity. Every guest departs carrying an olfactory memory bound forever to this place.</p>
+            <p>A bridge between the world's civilizations and today's global luxury elite.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ PILLARS ══════════════════════════════ -->
+    <section id="pillars" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div style="text-align:center;margin-bottom:2.5rem">
+          <span class="tag" style="display:block;text-align:center">Strategy</span>
+          <h2 style="text-align:center">The Three Strategic Pillars</h2>
+          <div class="gl c"></div>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="p-icon">📍</span>
+            <div class="p-title">Fragrance as Destination</div>
+            <p>The fragrance experience transcends retail. It becomes a compelling reason to visit — a cultural landmark in its own right, attracting guests seeking what no other hotel in the region can offer.</p>
+          </div>
+          <div class="pillar">
+            <span class="p-icon">👑</span>
+            <div class="p-title">Absolute Exclusivity</div>
+            <p>The fragrances are available nowhere else on earth. They are intrinsically tied to the physical experience of being inside the hotel — making ownership a mark of distinction.</p>
+          </div>
+          <div class="pillar">
+            <span class="p-icon">🧠</span>
+            <div class="p-title">Sensory Memory</div>
+            <p>Every guest departs carrying a fragrance that will forever reconnect them to their stay. This emotional bond is the most powerful form of brand loyalty — invisible, intimate, and enduring.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ BRAND ══════════════════════════════ -->
+    <section id="brand" class="perfume-sec band">
+      <div class="inner">
+        <div style="max-width:800px;margin:0 auto">
+            <span class="tag">Brand Identity</span>
+            <h2>A Royal Cultural Landmark</h2>
+            <div class="gl"></div>
+            <p>The World Heart Hotel is not merely a hotel — envision it as a <strong>royal cultural landmark</strong> embodying Baghdad's historic spirit in a contemporary luxury form.</p>
+            <p>Mansion World Heart fragrances extend this identity, translating <strong>thousands of years of Mesopotamian heritage</strong> into scent.</p>
+            <p>The result is a brand that unites antiquity and modernity — a bridge between humanity's earliest civilizations and today's global luxury elite.</p>
+            <p style="color:var(--gold);font-style:italic;margin-top:1rem">"A bridge between the world's first civilizations and today's global luxury elite"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ AUDIENCE ══════════════════════════════ -->
+    <section id="audience" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div style="max-width:800px;margin:0 auto">
+            <span class="tag">Target Audience</span>
+            <h2>The Global Luxury Elite</h2>
+            <div class="gl"></div>
+            <p>These guests are not seeking a product. They seek <strong>meaning, rarity, and story</strong>. They value experiences that reflect their identity and affirm their standing in the world.</p>
+            <p>A fragrance from Mansion World Heart is not a purchase — it is an <strong>acquisition of cultural prestige</strong>.</p>
+            <p>The brand is crafted for discerning individuals aged <em>30–60</em> who have developed a refined sensibility for heritage, exclusivity, and elevated experience.</p>
+            <ul class="alist">
+              <li>High-net-worth individuals</li>
+              <li>Global business leaders</li>
+              <li>Political and cultural figures</li>
+              <li>Luxury fragrance collectors</li>
+            </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ CULTURE ══════════════════════════════ -->
+    <section id="culture" class="perfume-sec band">
+      <div class="inner">
+        <span class="tag" style="display:block;text-align:center">Cultural Context</span>
+        <h2 style="text-align:center">In Middle Eastern culture, fragrance is interwoven with hospitality, status, and memory.</h2>
+        <div class="gl c"></div>
+        <div class="sgrid" style="max-width:780px;margin:2rem auto 0">
+          <div class="sitem"><div class="sname">Oud</div><p style="margin:0;color:var(--muted)">The soul of Middle Eastern perfumery — ancient and powerful.</p></div>
+          <div class="sitem"><div class="sname">Amber</div><p style="margin:0;color:var(--muted)">Warm and grounding — evoking the golden desert.</p></div>
+          <div class="sitem"><div class="sname">Rose</div><p style="margin:0;color:var(--muted)">Distilled luxury — the eternal symbol of beauty.</p></div>
+          <div class="sitem"><div class="sname">Saffron</div><p style="margin:0;color:var(--muted)">Rare and precious — the spice of kings.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ COLLECTION ══════════════════════════════ -->
+    <section id="collection" class="perfume-sec alt band" style="display:block;text-align:center">
+      <div class="inner" style="text-align:center">
+        <span class="tag" style="display:block;text-align:center">The Collection</span>
+        <h2 style="text-align:center">Eight Fragrances. Eight Stories. One Civilization.</h2>
+        <div class="gl c wide"></div>
+        <p style="max-width:660px;margin:0 auto 2rem;color:var(--muted);font-size:1.05rem">The Mansion World Heart collection draws inspiration from the rich tapestry of Mesopotamian history and the Iraqi landscape, forming an uncompromising olfactory epic.</p>
+
+        <div style="display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap">
+          <a href="#sumer" style="text-decoration:none"><div class="badge" style="cursor:pointer">Sumer</div></a>
+          <a href="#oor" style="text-decoration:none"><div class="badge" style="cursor:pointer">Ur</div></a>
+          <a href="#hareer" style="text-decoration:none"><div class="badge" style="cursor:pointer">Hareer</div></a>
+          <a href="#aseel" style="text-decoration:none"><div class="badge" style="cursor:pointer">Aseel</div></a>
+          <a href="#ishtar" style="text-decoration:none"><div class="badge" style="cursor:pointer">Ishtar</div></a>
+          <a href="#ahwar" style="text-decoration:none"><div class="badge" style="cursor:pointer">Ahwar</div></a>
+          <a href="#abdallah" style="text-decoration:none"><div class="badge" style="cursor:pointer">Abdullah</div></a>
+          <a href="#hareer2" style="text-decoration:none"><div class="badge" style="cursor:pointer">Hareer II</div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PERFUME COLLECTION CAROUSEL ══ -->
+    <section class="perfume-sec band" style="display:block;padding-bottom:40px">
+      <div class="inner" style="max-width:900px;margin:0 auto;position:relative">
+
+        <!-- Carousel Container -->
+        <div id="perfumeCarousel" style="overflow:hidden;position:relative">
+          <!-- SLIDE 1: Fragrances 1–4 -->
+          <div class="perfume-slide active-slide" id="perfSlide1" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.5rem;z-index:2;">
+            <div class="perfume-card" id="sumer" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance One</div>
+              <div class="p-name" style="font-size:1.6rem">Sumer</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Inspired by <strong>the oldest civilization in human history</strong>. The fragrance reflects the depth of Mesopotamia's sacred soil, the smoke of ancient temple rites, and the incense that rose to the heavens.</p>
+              <div class="p-quote" style="font-size:.88rem">A fragrance representing the spiritual origin of all civilizations.</div>
+            </div>
+            <div class="perfume-card" id="oor" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Two</div>
+              <div class="p-name" style="font-size:1.6rem">Ur</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Inspired by <strong>the ancient city of Ur</strong> — the cradle of early urban life. This fragrance captures the warmth of fertile garden greenery, the spices of the first vibrant markets.</p>
+              <div class="p-quote" style="font-size:.88rem">Life, abundance, and the warmth of the earliest civilizations.</div>
+            </div>
+            <div class="perfume-card" id="hareer" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Three</div>
+              <div class="p-name" style="font-size:1.6rem">Hareer</div>
+              <div class="p-sub">Silk</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Inspired by <strong>the legendary Silk Road</strong> that converged at Baghdad — the meeting point of the world. It evokes the cultural exchange between East and West.</p>
+              <div class="p-quote" style="font-size:.88rem">Released in limited availability only — a special edition for the most discerning collectors.</div>
+            </div>
+            <div class="perfume-card" id="aseel" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Four</div>
+              <div class="p-name" style="font-size:1.6rem">Aseel</div>
+              <div class="p-sub">Noble</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Inspired by the grandeur of <strong>legendary Babylon</strong> — the city of wonders. Aseel reflects the royal rituals of Nebuchadnezzar's court.</p>
+              <div class="p-quote" style="font-size:.88rem">Regal, opulent, and enduring — the fragrance of empires.</div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: Fragrances 5–8 -->
+          <div class="perfume-slide" id="perfSlide2" style="display:none;grid-template-columns:1fr 1fr;gap:2rem 2.5rem;z-index:1;">
+            <div class="perfume-card" id="ishtar" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Five</div>
+              <div class="p-name" style="font-size:1.6rem">Ishtar</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Inspired by <strong>the goddess of love, beauty, and power in Mesopotamia</strong>. Ishtar embodies radiant elegance and untamed strength simultaneously.</p>
+              <div class="p-quote" style="font-size:.88rem">A fragrance for those who need not announce their presence.</div>
+            </div>
+            <div class="perfume-card" id="ahwar" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Six</div>
+              <div class="p-name" style="font-size:1.6rem">Ahwar</div>
+              <div class="p-sub">The Marshlands</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Inspired by <strong>the marshlands of southern Iraq, a UNESCO World Heritage Site</strong> — one of the world's most extraordinary natural landscapes.</p>
+              <div class="p-quote" style="font-size:.88rem">Nature as refuge. Water as memory.</div>
+            </div>
+            <div class="perfume-card" id="abdallah" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Seven</div>
+              <div class="p-name" style="font-size:1.6rem">Abdullah</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">A deeply personal tribute — a fragrance bearing the name of <strong>the hotel founder's grandson</strong>. Abdullah is more than a scent; it is a declaration of continuity.</p>
+              <div class="p-quote" style="font-size:.88rem">Legacy in a bottle. Love made tangible.</div>
+            </div>
+            <div class="perfume-card" id="hareer2" style="text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid rgba(201,164,82,.14);border-radius:8px">
+              <div class="p-num">Fragrance Eight</div>
+              <div class="p-name" style="font-size:1.6rem">Hareer</div>
+              <div class="p-sub">Ancient Iraqi Silk</div>
+              <div class="gl c"></div>
+              <p style="font-size:.95rem">Soft as the touch of ancient Iraqi silk — a fragrance uniting <strong>white jasmine blossom, white musk, and creamy sandalwood</strong>.</p>
+              <div class="p-quote" style="font-size:.88rem">Not a fragrance to be smelled — but a fabric to be worn.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav Arrows -->
+        <button id="perfPrev" onclick="switchPerfSlide(-1)" style="position:absolute;top:50%;left:-50px;transform:translateY(-50%);background:none;border:1px solid var(--gold-d);color:var(--gold);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;opacity:0.4" disabled>‹</button>
+        <button id="perfNext" onclick="switchPerfSlide(1)" style="position:absolute;top:50%;right:-50px;transform:translateY(-50%);background:none;border:1px solid var(--gold-d);color:var(--gold);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center">›</button>
+
+        <!-- Dot Indicators -->
+        <div style="display:flex;justify-content:center;gap:.8rem;margin-top:1.5rem">
+          <span class="perf-dot active" onclick="goToPerfSlide(0)" style="width:10px;height:10px;border-radius:50%;background:var(--gold);cursor:pointer;transition:opacity .3s"></span>
+          <span class="perf-dot" onclick="goToPerfSlide(1)" style="width:10px;height:10px;border-radius:50%;background:var(--gold-d);cursor:pointer;opacity:0.4;transition:opacity .3s"></span>
+        </div>
+        <!-- Slide Label -->
+        <div id="perfSlideLabel" style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:.6rem;letter-spacing:.15em">FRAGRANCES 1 – 4</div>
+      </div>
+
+      <script>
+        let currentPerfSlide = 0;
+        function switchPerfSlide(dir) { goToPerfSlide(currentPerfSlide + dir); }
+        function goToPerfSlide(idx) {
+          if (idx < 0 || idx > 1) return;
+          currentPerfSlide = idx;
+          
+          const s1 = document.getElementById('perfSlide1');
+          const s2 = document.getElementById('perfSlide2');
+          
+          if (idx === 0) {
+            s1.classList.add('active-slide');
+            s2.classList.remove('active-slide');
+            s1.style.zIndex = '2';
+            s2.style.zIndex = '1';
+            setTimeout(() => { s2.style.display = 'none'; }, 600);
+            s1.style.display = 'grid';
+          } else {
+            s2.classList.add('active-slide');
+            s1.classList.remove('active-slide');
+            s2.style.zIndex = '2';
+            s1.style.zIndex = '1';
+            setTimeout(() => { s1.style.display = 'none'; }, 600);
+            s2.style.display = 'grid';
+          }
+
+          document.getElementById('perfPrev').disabled = idx === 0;
+          document.getElementById('perfPrev').style.opacity = idx === 0 ? '0.4' : '1';
+          document.getElementById('perfNext').disabled = idx === 1;
+          document.getElementById('perfNext').style.opacity = idx === 1 ? '0.4' : '1';
+          document.querySelectorAll('.perf-dot').forEach((d,i) => {
+            d.style.background = i === idx ? 'var(--gold)' : 'var(--gold-d)';
+            d.style.opacity = i === idx ? '1' : '0.4';
+          });
+          document.getElementById('perfSlideLabel').textContent = idx === 0 ? 'FRAGRANCES 1 – 4' : 'FRAGRANCES 5 – 8';
+        }
+      </script>
+      <!-- Mobile: stack to 1 column -->
+      <style>
+        .perfume-slide {
+            transition: opacity 0.6s ease-in-out;
+            opacity: 0;
+            grid-area: 1 / 1;
+            width: 100%;
+        }
+        .perfume-slide.active-slide {
+            opacity: 1;
+        }
+        #perfumeCarousel {
+            display: grid;
+        }
+        @media(max-width:600px){
+          .perfume-slide{grid-template-columns:1fr !important}
+        }
+        .perfume-card{transition:border-color .3s,transform .3s}
+        .perfume-card:hover{border-color:rgba(201,164,82,.35) !important;transform:translateY(-3px)}
+      </style>
+    </section>
+
+    <!-- ══════════════════════════════ EXPERIENCE ══════════════════════════════ -->
+    <section id="experience" class="perfume-sec band">
+      <div class="inner">
+        <span class="tag">The Experience</span>
+        <h2>The Fragrance Wing</h2>
+        <div class="gl"></div>
+        <div class="two" style="margin-top:2rem">
+          <div>
+            <p>Our wing is a sensory sanctuary designed with an architectural vision that merges the finest luxury boutiques with cultural galleries. The space features soft lighting that presents each bottle as a work of art.</p>
+            <p>Natural materials — stone and wood — evoke the essence of heritage in an immersive atmosphere that slows time and opens the senses.</p>
+            <h3 style="margin-top:1.5rem">The Private Appointment Experience</h3>
+            <div class="badge">🔒 By Invitation Only</div>
+            <p>Access to the Fragrance Wing is <strong>by appointment only</strong>. No walk-ins, no crowds, no distractions. Each session is private, unhurried, and devoted entirely to the guest.</p>
+            <p>A <strong>resident fragrance expert</strong> — trained in the art of perfumery and the cultural narratives of Mesopotamian heritage — guides each visitor through the house's philosophy and the intimate stories behind every bottle.</p>
+          </div>
+          <div class="img-frame">
+            <img loading="lazy" src="dar-images/hf_20260315_174945_bb668027-42a1-409f-be59-83ef3e57410f.webp" alt="The Fragrance Wing">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ JOURNEY ══════════════════════════════ -->
+    <section id="journey" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div style="text-align:center;margin-bottom:2rem">
+          <span class="tag" style="display:block;text-align:center">The Guest Journey</span>
+          <h2 style="text-align:center">Three Moments Where Memory Is Made</h2>
+          <div class="gl c"></div>
+        </div>
+        <div class="journey-visual">
+          <img loading="lazy" src="dar-images/hf_20260315_222559_331e2254-f8d5-460f-b8cd-fb3ee18441b1.webp" alt="The Guest Journey">
+        </div>
+        <div class="journey-perfume">
+          <div class="jstep"><span class="ji">🏠</span><h3>The Welcome</h3><p>Guests are greeted with a scented beverage — a sensory prelude — and introduced to the house's philosophy and the cultural world they are about to enter.</p></div>
+          <div class="jstep"><span class="ji">🔍</span><h3>The Discovery</h3><p>Accompanied by the fragrance expert, guests explore the full collection — each scent presented with its story, heritage, and intended emotional resonance.</p></div>
+          <div class="jstep"><span class="ji">💝</span><h3>The Personal Moment</h3><p>The journey concludes with an intimate choice: acquiring a fragrance that speaks to them — or simply departing with an unforgettable olfactory memory.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ RARITY ══════════════════════════════ -->
+    <section id="rarity" class="perfume-sec band">
+      <div class="inner">
+        <div class="two">
+          <div class="img-frame">
+            <img loading="lazy" src="dar-images/hf_20260315_173913_a108a5bf-6030-4f4c-9152-4e6757f00651.webp" alt="Fragrance Rarity">
+          </div>
+          <div>
+            <span class="tag">The Philosophy of Rarity</span>
+            <h2>What Cannot Be Bought Is Beyond Price</h2>
+            <div class="gl"></div>
+            <div class="qbox" style="margin-bottom:1.5rem">
+              <p class="qbig">"When not everything can be acquired, what can be acquired becomes priceless"</p>
+            </div>
+            <p>Some fragrances in the collection are <strong>not available for purchase</strong>. They can only be experienced in connection with specific moments inside the hotel — a private dinner, or a celebration of a special occasion.</p>
+            <p>This philosophy of <em>deliberate scarcity</em> elevates every interaction. Guests feel not merely wealthy — but possessed of a privilege <strong>shared by no one else on earth</strong>.</p>
+            <p style="color:var(--muted)">These fragrances are available for a limited period; once the quantity is exhausted they are retired, never to be obtained again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ EDITIONS ══════════════════════════════ -->
+    <section id="editions" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div style="text-align:center;margin-bottom:2.5rem">
+          <span class="tag" style="display:block;text-align:center">The Pinnacle</span>
+          <h2 style="text-align:center">Ultra-Luxury Editions</h2>
+          <div class="gl c"></div>
+          <p style="max-width:660px;margin:0 auto;color:var(--muted)">At the apex of the collection stand three exceptional concepts — reserved for the most discerning guests.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem">
+          <div style="text-align:center;padding:2.5rem 1.5rem;background:var(--card);border:1px solid rgba(201,164,82,.18);border-radius:8px;transition:border-color .3s,transform .3s" onmouseover="this.style.borderColor='rgba(201,164,82,.45)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(201,164,82,.18)';this.style.transform='none'">
+            <div style="font-size:1.6rem;margin-bottom:.6rem">👑</div>
+            <h3 style="color:var(--gold-l);font-size:1.25rem;font-weight:700;margin-bottom:.6rem;font-family:'Cormorant Garamond',serif">Royal Sumer</h3>
+            <div class="gl c" style="margin:.6rem auto"></div>
+            <p style="color:var(--text);font-size:.93rem;line-height:1.8;font-family:'Cormorant Garamond',serif">The finest expression of Mesopotamia's antiquity — a fragrance of sovereign depth and ceremonial grandeur. It carries the spirit of kings, priests, and the world's first civilization.</p>
+          </div>
+          <div style="text-align:center;padding:2.5rem 1.5rem;background:var(--card);border:1px solid rgba(201,164,82,.18);border-radius:8px;transition:border-color .3s,transform .3s" onmouseover="this.style.borderColor='rgba(201,164,82,.45)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(201,164,82,.18)';this.style.transform='none'">
+            <div style="font-size:1.6rem;margin-bottom:.6rem">🌙</div>
+            <h3 style="color:var(--gold-l);font-size:1.25rem;font-weight:700;margin-bottom:.6rem;font-family:'Cormorant Garamond',serif">Baghdad Night</h3>
+            <div class="gl c" style="margin:.6rem auto"></div>
+            <p style="color:var(--text);font-size:.93rem;line-height:1.8;font-family:'Cormorant Garamond',serif">A nocturnal portrait of Baghdad's Golden Age — multi-layered, luminous, and alive with the spirit of a city at the heart of the world.</p>
+          </div>
+          <div style="text-align:center;padding:2.5rem 1.5rem;background:var(--card);border:1px solid rgba(201,164,82,.18);border-radius:8px;transition:border-color .3s,transform .3s" onmouseover="this.style.borderColor='rgba(201,164,82,.45)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(201,164,82,.18)';this.style.transform='none'">
+            <div style="font-size:1.6rem;margin-bottom:.6rem">🏛️</div>
+            <h3 style="color:var(--gold-l);font-size:1.25rem;font-weight:700;margin-bottom:.6rem;font-family:'Cormorant Garamond',serif">Soul of the Rivers</h3>
+            <div class="gl c" style="margin:.6rem auto"></div>
+            <p style="color:var(--text);font-size:.93rem;line-height:1.8;font-family:'Cormorant Garamond',serif">The collection's most ambitious fragrance — an olfactory monument that immortalizes the full civilizational heritage of Iraq within a single bottle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ LIBRARY ══════════════════════════════ -->
+    <section id="library" class="perfume-sec band">
+      <div class="inner">
+        <div class="two">
+          <div>
+            <span class="tag">The Exceptional Experience</span>
+            <h2>The Fragrance Library</h2>
+            <div class="gl"></div>
+            <p>The Fragrance Library is Mansion World Heart's most exclusive experience — a <strong>private chamber of rare ingredients and historical fragrance compositions</strong>. It is accessible only by special arrangement.</p>
+            <p>Accompanied by a senior fragrance expert, guests explore profoundly rare ingredients: oud extracted from centuries-old trees, rose oils from private estates, and resins and musks unchanged since ancient times.</p>
+            <p style="color:var(--muted);font-size:.96rem;margin-top:1rem">The experience directly evokes comparison with the world's finest private wine cellars — yet here, the currency is <em>fragrance, history, and unparalleled privilege</em>.</p>
+          </div>
+          <div class="img-frame">
+            <img loading="lazy" src="dar-images/hf_20260315_223046_93f209b9-e82e-44e8-97ba-812aca69b366.webp" alt="The Fragrance Library">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ MARKET ══════════════════════════════ -->
+    <section id="market" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div style="text-align:center;margin-bottom:2.5rem">
+          <span class="tag" style="display:block;text-align:center">The Market</span>
+          <h2 style="text-align:center">The Competitive Landscape</h2>
+          <div class="gl c"></div>
+          <p style="max-width:660px;margin:0 auto;color:var(--muted)">Mansion World Heart enters a space shaped by some of the world's most storied luxury fragrance houses.</p>
+        </div>
+        <div class="cgrid">
+          <div class="ccard"><h3>Amouage</h3><div class="gl" style="width:35px"></div><p style="color:var(--muted);font-size:.93rem">The gold standard of Gulf perfumery — exceptional quality, yet without the hotel hospitality dimension or Iraqi cultural narrative.</p></div>
+          <div class="ccard"><h3>Creed & Maison Francis Kurkdjian</h3><div class="gl" style="width:35px"></div><p style="color:var(--muted);font-size:.93rem">Prestigious European houses rooted in Western heritage — with no connection to Mesopotamian identity.</p></div>
+          <div class="ccard"><h3>Abdul Samad Al Qurashi</h3><div class="gl" style="width:35px"></div><p style="color:var(--muted);font-size:.93rem">A venerated name in traditional Arabic perfumery — strong heritage credentials, but without an integrated luxury hospitality experience.</p></div>
+        </div>
+        <div style="margin-top:2rem;padding:1.4rem 1.8rem;background:rgba(201,164,82,.05);border:1px solid rgba(201,164,82,.18);border-radius:5px;text-align:center">
+          <strong>No one combines:</strong> Hotel luxury · Mesopotamian heritage · Cultural narrative · Fragrance — in a single integrated experience.
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ POSITIONING ══════════════════════════════ -->
+    <section id="positioning" class="perfume-sec band">
+      <div class="inner">
+        <div class="two">
+          <div class="qbox">
+            <div style="font-size:2.5rem;margin-bottom:1rem">⚡</div>
+            <p class="qbig">"Mansion World Heart does not compete for existing market share. It creates an entirely new category."</p>
+          </div>
+          <div>
+            <span class="tag">Unique Positioning</span>
+            <h2>An Uncontested Position</h2>
+            <div class="gl"></div>
+            <p>Mansion World Heart does not compete for existing market share. It <strong>creates an entirely new category</strong>.</p>
+            <p>No other brand occupies this intersection of Iraqi heritage, luxury hospitality, and cultural fragrance narrative. <em>The positioning is uncontested.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ DISTRIBUTION ══════════════════════════════ -->
+    <section id="distribution" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div class="two">
+          <div>
+            <span class="tag">Strategy</span>
+            <h2>Distribution Strategy</h2>
+            <div class="gl"></div>
+            <p>The only place in the world to experience and acquire these fragrances is <strong>the Fragrance Wing within the World Heart Hotel</strong>. This is not a constraint — it is the brand's most formidable source of power.</p>
+            <p>Mansion World Heart fragrances <strong>are not distributed outside the hotel</strong> — by design, philosophy, and conviction. They will never appear in:</p>
+            <ul class="dlist">
+              <li>Retail stores</li>
+              <li>Online platforms</li>
+              <li>Airport duty-free</li>
+              <li>External distributors</li>
+            </ul>
+          </div>
+          <div class="qbox" style="text-align:center">
+            <div style="font-size:2.8rem;margin-bottom:1rem">🔐</div>
+            <p style="color:var(--gold);font-size:1.2rem;font-weight:700;margin-bottom:.8rem">Entirely Exclusive</p>
+            <p style="color:var(--muted)">The Fragrance Wing at the World Heart Hotel only — the single place on earth</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ HERITAGE ══════════════════════════════ -->
+    <section id="heritage" class="perfume-sec band">
+      <div class="inner">
+        <div class="two">
+          <div class="img-frame">
+            <img loading="lazy" src="dar-images/hf_20260315_223705_bfc3269c-163c-4098-8808-8ef88e9fb432.webp" alt="Civilizational Heritage">
+          </div>
+          <div>
+            <span class="tag">Vision & Heritage</span>
+            <h2>Vision &amp; Heritage</h2>
+            <div class="gl"></div>
+            <p>Mansion World Heart aspires to be more than a great fragrance house. It aspires to be a <strong>cultural ambassador</strong> — placing Iraq, its heritage, and its extraordinary civilizational stories at the heart of the global luxury conversation.</p>
+            <p>Through fragrance, the house builds a bridge that no museum, documentary, or monument can build — <strong>intimate, personal, and carried within the body of every guest</strong> who once stood inside that wing.</p>
+            <div class="qbox" style="margin-top:1.5rem">
+              <h3 style="color:#fff;margin-bottom:.8rem; font-family:'Cormorant Garamond',serif;">Iraq on the World Stage of Luxury</h3>
+              <p style="color:var(--muted);font-size:.96rem;margin:0;line-height:2">A bridge between humanity's first civilizations and today's global luxury elite.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ VIDEO REFERENCES ══════════════════════════════ -->
+    <section id="perfume-videos" class="perfume-sec alt band" style="display:block">
+      <div class="inner">
+        <div style="text-align:center;margin-bottom:2.5rem">
+          <span class="tag" style="display:block;text-align:center">References</span>
+          <h2 style="text-align:center">VIDEO REFERENCES</h2>
+          <div class="gl c"></div>
+          <p style="max-width:660px;margin:0 auto;color:var(--muted)">Inspiration · Atmosphere · Fragrance Craft</p>
+        </div>
+        <div class="videos-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem">
+          <div class="video-card"><div class="video-link" data-youtube-id="mC-NysO3aHM" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/mC-NysO3aHM/hqdefault.jpg" alt="Perfume Reference 1" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 1</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="0hcaaKhGL00" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/0hcaaKhGL00/hqdefault.jpg" alt="Perfume Reference 2" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 2</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="6BLAYgOV0Tg" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/6BLAYgOV0Tg/hqdefault.jpg" alt="Perfume Reference 3" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 3</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="nPz-i2Lvh4E" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/nPz-i2Lvh4E/hqdefault.jpg" alt="Perfume Reference 4" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 4</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="mtRLwsxsq1g" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/mtRLwsxsq1g/hqdefault.jpg" alt="Perfume Reference 5" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 5</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="f5r5PXBiwR0" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/f5r5PXBiwR0/hqdefault.jpg" alt="Perfume Reference 6" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 6</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="kYJW6VK2vjg" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/kYJW6VK2vjg/hqdefault.jpg" alt="Perfume Reference 7" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 7</span></div></div>
+
+          <div class="video-card"><div class="video-link" data-youtube-id="JLpKktJPE7k" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/JLpKktJPE7k/hqdefault.jpg" alt="Perfume Reference 9" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 9</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="W0Cxdr63hQQ" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/W0Cxdr63hQQ/hqdefault.jpg" alt="Perfume Reference 10" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 10</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="rmydvz5uyGA" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/rmydvz5uyGA/hqdefault.jpg" alt="Perfume Reference 11" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 11</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="-eMDLxi015I" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/-eMDLxi015I/hqdefault.jpg" alt="Perfume Reference 12" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 12</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="y8ngoR9VjnE" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/y8ngoR9VjnE/hqdefault.jpg" alt="Perfume Reference 13" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 13</span></div></div>
+          <div class="video-card"><div class="video-link" data-youtube-id="_pNmMhnTZLg" role="button" tabindex="0"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/_pNmMhnTZLg/hqdefault.jpg" alt="Perfume Reference 14" loading="lazy"><div class="play-button"><svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#fff" fill-opacity="0.9"/><path d="M 45,24 27,14 27,34" fill="#1a1410"/></svg></div></div><span class="video-id" style="display:block;text-align:center;color:var(--muted);font-size:.8rem;margin-top:.5rem">Reference 14</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ CLOSING ══════════════════════════════ -->
+    <section class="section section-closing" id="closing">
+        <div class="closing-bg" style="background-image: url('images/hero-perfume.webp')"></div>
+        <div class="closing-overlay"></div>
+        <div class="container">
+            <div class="closing-content reveal">
+                <div class="deco-diamond"></div>
+                <h2 class="closing-title" style="font-family: 'Cinzel', serif; letter-spacing: 0.25em; text-align: center; width: 100%;">MANSION<br>WORLD HEART</h2>
+                <div class="hero-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-diamond">◆</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="closing-text" style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;">"This is not a fragrance you wear. This is a civilization you carry."</p>
+                <div class="deco-diamond"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p class="footer-brand">MANSION WORLD HEART</p>
+            <p class="footer-tagline">Fragrance Destination &bull; Luxury Perfumery &bull; Mesopotamian Heritage</p>
+            <p class="footer-location">Heart of the World Hotel — Baghdad</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal Overlay (for the project switcher script) -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-backdrop" id="videoModalBackdrop"></div>
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
+            <div class="video-modal-wrapper">
+                <iframe id="videoModalIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Using the Caesar Scripts for Global Nav -->
+    <script src="script.js"></script>
+
+    <script>
+    // Existing script
+    document.querySelectorAll('.alt').forEach(function(el){
+      el.style.backgroundColor = 'var(--dark2)';
+    });
+    
+    // Auto Cache-Buster for Development Editing
+    // Appends a unique timestamp to all images so dashboard edits show up immediately on refresh
+    window.addEventListener('DOMContentLoaded', () => {
+        const t = '?t=' + new Date().getTime();
+        
+        // Update all <img> tags
+        document.querySelectorAll('img').forEach(img => {
+            if (img.src && !img.src.includes('?t=')) {
+                img.src = img.src + t;
+            }
+        });
+        
+        // Update all elements with inline background-image
+        document.querySelectorAll('[style*="background-image"]').forEach(el => {
+            let bg = el.style.backgroundImage;
+            if (bg && bg.includes('url(') && !bg.includes('?t=')) {
+                // Insert ?t= right before the closing quote/parenthesis
+                bg = bg.replace(/(\.(png|jpg|jpeg|webp))(['"]?\))/, '$1' + t + '$3');
+                el.style.backgroundImage = bg;
+            }
+        });
+    });
+    </script>
+</body>
+</html>

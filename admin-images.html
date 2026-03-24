@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Admin Dashboard — World Heart Hotel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a452;
+            --gold-l: #e8c97e;
+            --gold-d: #7a5e28;
+            --dark: #0b0804;
+            --dark2: rgba(28, 21, 9, 0.9);
+            --dark3: rgba(36, 25, 12, 0.9);
+            --card: rgba(15,10,3,0.85);
+            --text: #f0ead6;
+            --muted: #b5a07c;
+            --border: rgba(201,164,82,0.2);
+            --highlight: rgba(201,164,82,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            background-image: url('patren.png');
+            background-blend-mode: overlay;
+            color: var(--text);
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR (Image List) */
+        .sidebar {
+            width: 320px;
+            background: var(--dark2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 8px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .image-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .image-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .image-item:hover {
+            border-color: var(--highlight);
+            background: var(--dark3);
+        }
+
+        .image-item.active {
+            border-color: var(--gold);
+            background: var(--dark3);
+            box-shadow: 0 0 15px rgba(201,164,82,0.15);
+        }
+
+        .image-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .image-details {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .image-name {
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text);
+        }
+
+        .image-index {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 4px;
+            font-family: sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* MAIN EDITOR AREA */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0,0,0,0.6);
+            position: relative;
+        }
+        
+        /* TOP BAR */
+        .top-bar {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background: var(--dark2);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn:disabled {
+            border-color: var(--muted);
+            color: var(--muted);
+            cursor: not-allowed;
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-l);
+            box-shadow: 0 0 12px rgba(201,164,82,0.4);
+        }
+
+        /* WORKSPACE */
+        .workspace {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* CANVAS AREA */
+        .canvas-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            overflow: auto;
+            position: relative;
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            border: 1px solid var(--border);
+        }
+
+        /* TOOLS SIDEBAR */
+        .tools-sidebar {
+            width: 300px;
+            background: var(--dark2);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .tool-section {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tool-section:last-child {
+            border-bottom: none;
+        }
+
+        .tool-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+        }
+
+        /* SLIDERS */
+        .slider-group {
+            margin-bottom: 16px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-family: sans-serif;
+            color: var(--muted);
+        }
+
+        .slider-value {
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(201,164,82,0.2);
+            border-radius: 2px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            transition: transform 0.1s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: var(--gold-l);
+        }
+
+        /* BUTTON GRIDS */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* CUSTOM SCROLLBARS */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-d);
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar: Image List -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>IMAGE ADMIN</h1>
+            <p>Sequential Editor / No Auth</p>
+        </div>
+        <div class="image-list" id="imageList">
+            <!-- Populated by JS -->
+        </div>
+    </aside>
+
+    <!-- Main Content: Editor -->
+    <main class="main-content">
+        <div class="top-bar">
+            <div class="nav-controls">
+                <button class="btn" id="btnPrev" disabled>&larr; Previous</button>
+                <div style="display:flex; flex-direction:column; justify-content:center; padding:0 15px;">
+                    <span id="currentFileName" style="font-size:0.9rem; color:var(--text); font-family:sans-serif;">Select an image...</span>
+                    <span id="currentFileIndex" style="font-size:0.75rem; color:var(--muted); font-family:sans-serif;">0 / 0</span>
+                </div>
+                <button class="btn" id="btnNext" disabled>Next &rarr;</button>
+            </div>
+            <div class="nav-controls">
+                <!-- HIDDEN FILE INPUT -->
+                <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp" style="display: none;">
+                
+                <button class="btn" id="btnUploadImage" onclick="document.getElementById('imageUpload').click()" disabled>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload & Replace Photo
+                </button>
+                
+                <button class="btn" id="btnReset">Reset Filters</button>
+                
+                <button class="btn btn-primary" id="btnSave" disabled>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Save Changes to Project
+                </button>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <!-- Canvas Container -->
+            <div class="canvas-container">
+                <div id="emptyState" class="empty-state">Select an image from the sidebar to begin editing.</div>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+
+            <!-- Tools Sidebar -->
+            <div class="tools-sidebar">
+                <div class="tool-section">
+                    <h3 class="tool-title">FILTERS</h3>
+                    
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Brightness</span>
+                            <span class="slider-value" id="valBrightness">100%</span>
+                        </div>
+                        <input type="range" id="filterBrightness" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Contrast</span>
+                            <span class="slider-value" id="valContrast">100%</span>
+                        </div>
+                        <input type="range" id="filterContrast" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Saturation</span>
+                            <span class="slider-value" id="valSaturation">100%</span>
+                        </div>
+                        <input type="range" id="filterSaturation" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Grayscale</span>
+                            <span class="slider-value" id="valGrayscale">0%</span>
+                        </div>
+                        <input type="range" id="filterGrayscale" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Sepia</span>
+                            <span class="slider-value" id="valSepia">0%</span>
+                        </div>
+                        <input type="range" id="filterSepia" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Blur (px)</span>
+                            <span class="slider-value" id="valBlur">0px</span>
+                        </div>
+                        <input type="range" id="filterBlur" min="0" max="20" value="0" step="0.5">
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="tool-title">TRANSFORM</h3>
+                    <div class="btn-grid">
+                        <button class="btn" id="btnRotateLeft">Rotate Left</button>
+                        <button class="btn" id="btnRotateRight">Rotate Right</button>
+                        <button class="btn" id="btnFlipX">Flip Horiz.</button>
+                        <button class="btn" id="btnFlipY">Flip Vert.</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // List of all known images
+        const imagesList = [
+            "images/dates-refs/hhg.webp",
+            "images/dates-refs/WhatsApp Image 2026-03-16 at 11.15.47 PM.webp",
+            "images/dates-refs/kluiyt.webp",
+            "images/dates-refs/nmhgf.webp",
+            "images/dates-refs/fdj.webp",
+            "images/dates-refs/h.webp",
+            "images/hero-tailoring.webp",
+            "images/vision-theater.webp",
+            "images/lounge-hero.webp",
+            "images/dates-hero.webp",
+            "images/hero-perfume.webp",
+            "images/caesar-hanger.webp",
+            "images/tailoring-tools.webp",
+            "dar-images/hf_20260315_165239_95704a6a-8e39-4a23-9a13-5ea6ecad4868.webp",
+            "dar-images/hf_20260315_222559_331e2254-f8d5-460f-b8cd-fb3ee18441b1.webp",
+            "dar-images/hf_20260315_223705_bfc3269c-163c-4098-8808-8ef88e9fb432.webp",
+            "dar-images/hf_20260315_165256_a932d5e8-95d5-46ae-ac2d-9a46b9999f6e.webp",
+            "dar-images/hf_20260315_223046_93f209b9-e82e-44e8-97ba-812aca69b366.webp",
+            "dar-images/hf_20260315_223602_e4ef1a3a-ef9d-4a48-8842-bee6438938be.webp",
+            "dar-images/hf_20260315_173913_a108a5bf-6030-4f4c-9152-4e6757f00651.webp",
+            "dar-images/hf_20260315_224129_7f6869ff-eea7-41de-9bca-e213a9c16946.webp",
+            "dar-images/hf_20260315_172831_f0318dea-76f0-4aef-8dcc-5273c1b9d43b.webp",
+            "dar-images/hf_20260315_183821_b8811a8a-af1c-4fd7-b324-2a24e9ff1328.webp",
+            "dar-images/hf_20260315_174945_bb668027-42a1-409f-be59-83ef3e57410f.webp",
+            "dar-images/hf_20260315_174255_25f91cfd-3f75-4d0e-a2d8-0ecfa1efa216.webp",
+            "dar-images/hf_20260315_174331_dfce6bde-be28-4746-ae06-cf2e96c351d5.webp"
+        ];
+
+        let currentIndex = -1;
+        let img = new Image();
+        
+        // Transform State
+        let tf = {
+            brightness: 100,
+            contrast: 100,
+            saturation: 100,
+            grayscale: 0,
+            sepia: 0,
+            blur: 0,
+            rotate: 0,
+            flipX: 1,
+            flipY: 1
+        };
+
+        // DOM Elements
+        const listEl = document.getElementById('imageList');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const emptyState = document.getElementById('emptyState');
+        const lblName = document.getElementById('currentFileName');
+        const lblIndex = document.getElementById('currentFileIndex');
+        
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+
+        // Populate Sidebar
+        function initSidebar() {
+            imagesList.forEach((src, idx) => {
+                const parts = src.split('/');
+                const filename = parts[parts.length - 1];
+                const cleanName = filename.substring(0, 30) + (filename.length > 30 ? '...' : '');
+
+                const div = document.createElement('div');
+                div.className = 'image-item';
+                div.id = 'item-' + idx;
+                
+                div.innerHTML = `
+                    <div style="width:50px; height:50px; background:#000; border-radius:4px; margin-right:12px; overflow:hidden;">
+                        <img src="${src}?t=${new Date().getTime()}" onerror="this.src='patren.png'" />
+                    </div>
+                    <div class="image-details">
+                        <div class="image-name">${cleanName}</div>
+                        <div class="image-index">#${idx + 1} &bull; ${parts[0]}</div>
+                    </div>
+                `;
+                div.onclick = () => loadImage(idx);
+                listEl.appendChild(div);
+            });
+        }
+
+        // Load an Image
+        function loadImage(index) {
+            if (index < 0 || index >= imagesList.length) return;
+            
+            // UI updates
+            if (currentIndex !== -1) {
+                document.getElementById('item-' + currentIndex).classList.remove('active');
+            }
+            currentIndex = index;
+            const item = document.getElementById('item-' + currentIndex);
+            item.classList.add('active');
+            item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            const src = imagesList[currentIndex];
+            const parts = src.split('/');
+            
+            lblName.textContent = parts[parts.length - 1];
+            lblIndex.textContent = `${currentIndex + 1} / ${imagesList.length}`;
+            
+            btnPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex === imagesList.length - 1;
+            
+            // Enable upload/save buttons
+            document.getElementById('btnUploadImage').disabled = false;
+            document.getElementById('btnSave').disabled = false;
+
+            // Reset Transforms
+            resetFilters();
+
+            // Load Image Data
+            emptyState.style.display = 'none';
+            canvas.style.display = 'block';
+            
+            img = new Image();
+            // To prevent canvas tainting
+            img.crossOrigin = 'Anonymous';
+            img.onload = () => {
+                applyTransform();
+            };
+            img.src = src + '?t=' + new Date().getTime();
+        }
+
+        function resetFilters() {
+            tf = { brightness: 100, contrast: 100, saturation: 100, grayscale: 0, sepia: 0, blur: 0, rotate: 0, flipX: 1, flipY: 1 };
+            
+            document.getElementById('filterBrightness').value = 100;
+            document.getElementById('filterContrast').value = 100;
+            document.getElementById('filterSaturation').value = 100;
+            document.getElementById('filterGrayscale').value = 0;
+            document.getElementById('filterSepia').value = 0;
+            document.getElementById('filterBlur').value = 0;
+
+            document.getElementById('valBrightness').innerText = '100%';
+            document.getElementById('valContrast').innerText = '100%';
+            document.getElementById('valSaturation').innerText = '100%';
+            document.getElementById('valGrayscale').innerText = '0%';
+            document.getElementById('valSepia').innerText = '0%';
+            document.getElementById('valBlur').innerText = '0px';
+
+            if(img.src) applyTransform();
+        }
+
+        function applyTransform() {
+            if (!img.src) return;
+
+            // Handle rotation swapping width/height boundary
+            if (tf.rotate === 90 || tf.rotate === -90 || tf.rotate === 270 || tf.rotate === -270) {
+                canvas.width = img.height;
+                canvas.height = img.width;
+            } else {
+                canvas.width = img.width;
+                canvas.height = img.height;
+            }
+
+            // Apply Filters
+            ctx.filter = `
+                brightness(${tf.brightness}%) 
+                contrast(${tf.contrast}%) 
+                saturate(${tf.saturation}%) 
+                grayscale(${tf.grayscale}%) 
+                sepia(${tf.sepia}%) 
+                blur(${tf.blur}px)
+            `;
+
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(tf.rotate * Math.PI / 180);
+            ctx.scale(tf.flipX, tf.flipY);
+
+            ctx.drawImage(img, -img.width / 2, -img.height / 2, img.width, img.height);
+        }
+
+        // --- Event Listeners ---
+
+        // Navigation
+        btnPrev.onclick = () => loadImage(currentIndex - 1);
+        btnNext.onclick = () => loadImage(currentIndex + 1);
+        document.getElementById('btnReset').onclick = resetFilters;
+
+        // Custom Upload Handler
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                // Keep the current form index, but replace the image source entirely in memory
+                img.onload = () => {
+                    resetFilters();
+                    applyTransform();
+                    // Optional visual cue: mark sidebar item to show it's modified locally
+                    document.getElementById('item-' + currentIndex).style.borderColor = 'var(--gold)';
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Save to Local Server Backend
+        document.getElementById('btnSave').onclick = async () => {
+            if (!img.src || currentIndex === -1) return;
+            
+            const btnSave = document.getElementById('btnSave');
+            btnSave.disabled = true;
+            const originalText = btnSave.innerHTML;
+            btnSave.innerHTML = "Saving...";
+
+            const targetPath = imagesList[currentIndex];
+            // Force the extension to be webp regardless of original since we convert everything
+            let ext = 'webp';
+            let mime = 'image/webp';
+
+            // Extract the canvas to a blob
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    alert("Failed to create image blob.");
+                    btnSave.disabled = false;
+                    btnSave.innerHTML = originalText;
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('target_path', targetPath);
+                formData.append('image', blob, 'image.' + ext);
+
+                try {
+                    const response = await fetch('/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        btnSave.innerHTML = "Saved Successfully!";
+                        // Update the sidebar thumbnail to reflect the change
+                        const thumbDataUrl = canvas.toDataURL(mime, 0.5); // lower quality for thumb
+                        const thumbImg = document.querySelector(`#item-${currentIndex} img`);
+                        if(thumbImg) thumbImg.src = thumbDataUrl;
+                        
+                        setTimeout(() => {
+                            btnSave.disabled = false;
+                            btnSave.innerHTML = originalText;
+                        }, 2000);
+                    } else {
+                        throw new Error(`Server returned ${response.status}: ${await response.text()}`);
+                    }
+                } catch (err) {
+                    console.error("Upload error:", err);
+                    alert("Error saving image: " + err.message + "\n\nIs server.py running instead of http.server?");
+                    btnSave.disabled = false;
+                    btnSave.innerHTML = originalText;
+                }
+            }, mime, 0.95);
+        };
+
+        // Inputs
+        const bindFilter = (id, key, suffix) => {
+            const el = document.getElementById(id);
+            const valEl = document.getElementById('val' + key.charAt(0).toUpperCase() + key.slice(1));
+            el.addEventListener('input', (e) => {
+                tf[key] = parseFloat(e.target.value);
+                valEl.innerText = e.target.value + suffix;
+                applyTransform();
+            });
+        };
+
+        bindFilter('filterBrightness', 'brightness', '%');
+        bindFilter('filterContrast', 'contrast', '%');
+        bindFilter('filterSaturation', 'saturation', '%');
+        bindFilter('filterGrayscale', 'grayscale', '%');
+        bindFilter('filterSepia', 'sepia', '%');
+        bindFilter('filterBlur', 'blur', 'px');
+
+        document.getElementById('btnRotateLeft').onclick = () => { tf.rotate -= 90; applyTransform(); };
+        document.getElementById('btnRotateRight').onclick = () => { tf.rotate += 90; applyTransform(); };
+        document.getElementById('btnFlipX').onclick = () => { tf.flipX *= -1; applyTransform(); };
+        document.getElementById('btnFlipY').onclick = () => { tf.flipY *= -1; applyTransform(); };
+
+        // Initialize
+        initSidebar();
+
+    </script>
+</body>
+</html>
